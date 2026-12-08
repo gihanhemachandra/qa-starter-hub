@@ -6,9 +6,6 @@ No coding assumed. No "you should already know SQL" nonsense. Start at the roots
 > Built by a QA beginner, for QA beginners. If this helps you, a ⭐ helps other beginners find it.
 
 **Live interactive version (GitHub Pages):** enable Pages in Settings → Pages → Deploy from branch → `main` / root, then visit `https://gihanhemachandra.github.io/qa-starter-hub/`
-
----
-
 ## The QA Career Tree
 
 ```mermaid
@@ -27,9 +24,6 @@ flowchart TD
 ```
 
 Click a branch guide: [Automation](branches/automation.md) · [API / Technical](branches/api-technical.md) · [Performance](branches/performance.md) · [Security](branches/security.md) · [Manual / Domain](branches/manual-domain.md) · [Mobile](branches/mobile.md)
-
----
-
 ## Start here — in order
 
 | Step | What | Where |
