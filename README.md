@@ -5,7 +5,7 @@ No coding assumed. No "you should already know SQL" nonsense. Start at the roots
 
 > Built by a QA beginner, for QA beginners. If this helps you, a ⭐ helps other beginners find it.
 
-**Live interactive version (GitHub Pages):** enable Pages in Settings → Pages → Deploy from branch → `main` / root, then visit `https://gihanhemachandra.github.io/qa-starter-hub/`
+**Live interactive version:** https://gihanhemachandra.github.io/qa-starter-hub/
 ## The QA Career Tree
 
 ```mermaid
