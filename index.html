@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Starter Hub — Zero-start path into software QA</title>
+<meta name="description" content="A zero-start, interactive path into software QA for beginners and career switchers. Roots, trunk, and six career branches.">
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--text:#1c2420;--muted:#5c665f;--line:#ddd8c9;--accent:#344b35;--gold:#d5a85d}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--card:#1d2520;--text:#eef0e9;--muted:#a9b2aa;--line:#334038;--accent:#9dbb9f;--gold:#d5a85d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}h1{font-size:32px;line-height:1.15;margin:0 0 8px}h2{margin-top:36px}
+.sub{color:var(--muted)} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 13px}
+button:hover{border-color:var(--gold)} .branch{width:100%;text-align:left;margin:6px 0}
+.detail{display:none;color:var(--muted)} .detail.open{display:block}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:3px;font-size:14px}
+.feedback{font-weight:600;margin-top:8px} textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+a{color:var(--accent)} footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>QA Starter Hub</h1>
+<p class="sub">A zero-start path into software QA — for total beginners and career switchers. No coding assumed.</p>
+
+<h2>The QA Career Tree</h2>
+<div class="card">
+<p><strong>🌱 Roots</strong> — How the web works · SDLC / STLC · Tester mindset · Curiosity</p>
+<p><strong>🌳 Trunk — intern-ready manual QA</strong></p>
+<p><span class="chip">Test cases</span><span class="chip">Jira bug reports</span><span class="chip">Severity vs Priority</span><span class="chip">SQL basics</span><span class="chip">Git</span><span class="chip">DevTools</span></p>
+<p class="sub">Tap a branch:</p>
+<div id="branches"></div>
+</div>
+
+<h2>Core lessons</h2>
+<div class="card"><strong>Bug vs Failure</strong> — A failure is what the user sees go wrong. A bug (defect) is the mistake in the code that caused it.</div>
+<div class="card"><strong>Severity vs Priority</strong> — Severity = impact, set by QA. Priority = urgency, set by the product owner.</div>
+<div class="card"><strong>SDLC vs STLC</strong> — SDLC is building the software. STLC is the testing life cycle inside it.</div>
+<div class="card"><strong>Retest vs Regression</strong> — Retest checks the specific fix. Regression checks nothing else broke.</div>
+
+<h2>Quick practice</h2>
+<div class="card">
+<p><strong>Classify:</strong> The payment page is down for all users, and the release is today.</p>
+<button onclick="answer(this,true)">Severity High, Priority High</button>
+<button onclick="answer(this,false)">Severity Low, Priority Low</button>
+<p class="feedback" id="fb"></p>
+</div>
+<div class="card">
+<p><strong>Check your test case:</strong> paste one below — it should mention preconditions, steps, test data, and an expected result.</p>
+<textarea id="tc" placeholder="Paste your test case here..."></textarea>
+<p><button onclick="checkTC()">Check it</button></p>
+<p class="feedback" id="tcfb"></p>
+</div>
+
+<h2>Your first portfolio — 30 days</h2>
+<div class="card">25+ test cases · 8+ bug reports on a Jira board · Postman collection (10 requests) · SQL sheet (15 queries) · Small Playwright project (5–8 tests) on GitHub.</div>
+
+<footer>QA Starter Hub — built by a QA beginner, for QA beginners. <a href="https://github.com/gihanhemachandra/qa-starter-hub">Star it on GitHub</a> if it helps you.</footer>
+</main>
+<script>
+const branches=[
+["Automation QA","Like coding? Learn: a language → Playwright → CI/CD. Proof: a 5–8 test Playwright project on GitHub."],
+["API / Technical QA","Learn: HTTP → Postman → JSON → SQL validation. Proof: a Postman collection with 10 requests."],
+["Performance QA","Learn: performance basics → JMeter/k6 → load & stress. Proof: a load script + short report."],
+["Security QA","Learn: OWASP Top 10 → Burp basics → security test cases. Proof: security test cases for an app you have permission to test."],
+["Manual / Domain Specialist","Learn: exploratory testing → a domain deeply → test planning. Proof: a test plan + exploratory notes."],
+["Mobile QA","Learn: Android/iOS differences → devices/emulators → offline & permissions. Proof: a device/flow test matrix."]];
+const wrap=document.getElementById('branches');
+branches.forEach(([name,detail])=>{
+  const b=document.createElement('button');b.className='branch';b.textContent=name;b.setAttribute('aria-expanded','false');
+  const d=document.createElement('div');d.className='detail';d.textContent=detail;
+  b.onclick=()=>{const open=d.classList.toggle('open');b.setAttribute('aria-expanded',open);};
+  wrap.appendChild(b);wrap.appendChild(d);
+});
+function answer(btn,ok){document.getElementById('fb').textContent=ok?'Correct — Severity: High, Priority: High.':'Not quite — it blocks all payments on release day, so both are High.';}
+function checkTC(){const t=document.getElementById('tc').value.toLowerCase();const need=['precondition','steps','test data','expected'];const missing=need.filter(n=>!t.includes(n));document.getElementById('tcfb').textContent=missing.length?('Missing: '+missing.join(', ')+'. Add those sections and try again.'):'Looks complete — all key sections are there. Nice work.';}
+</script>
+</body>
+</html>
